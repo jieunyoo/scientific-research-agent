@@ -1,6 +1,6 @@
 # Scientific Research Agent
 
-In this project, we investigate whether a small, locally hosted language model can autonomously navigate scientific websites and extract numerical information from particle physics publications.
+In this project, we investigate the scientific reasoning capabilities and reliability of locally hosted large language models using particle physics as an experimental domain. We develop tool-using agents, evaluate numerical information extraction from scientific publications, and conduct controlled experiments to understand how contextual ambiguity, information ordering, and agent architecture affect model performance.
 
 ## Notebook 1 — Browser Automation
 
@@ -42,6 +42,32 @@ Both agents record their answers through the same tool. Each workflow is evaluat
 Both agents achieve perfect numerical accuracy in the absence of competing measurements. Introducing competing values substantially reduces accuracy, while replacing the numerical values produces similar aggregate results.
 
 The browser agent achieves 85.5% accuracy across the competing and counterfactual conditions, compared with 41.5% for the direct-text agent. This is a 44 percentage-point difference without changing the model weights.
+
+## Notebook 4 — Impact of Agent Architecture on Scientific Reasoning
+
+In Notebook 3, the browser agent substantially outperformed the direct-text agent when competing scientific measurements were present. Here, we conduct an ablation study. An ablation study is a controlled experiment in which individual components of a system are removed or modified to investigate their contribution to overall performance. In this study, we investigate how information ordering, tool-assisted retrieval, and browser navigation affect the numerical reasoning capabilities of an LLM agent. By keeping the underlying model, scientific abstracts, research questions, and evaluation metric fixed, we aim to identify which aspects of the agent architecture contribute to the observed improvement in numerical accuracy. This approach allows us to better understand model behavior rather than simply compare the performance of different agent configurations.
+
+We reuse the same 200 challenging cases from Notebook 3, keeping the model, scientific abstracts, questions, and evaluation metric fixed. We introduce two new workflows and compare them with the original baselines.
+
+| Workflow | Information flow |
+|---|---|
+| A — Direct text | Abstract → Question → Answer |
+| B — Question first | Question → Abstract → Answer |
+| C — Tool-assisted retrieval | Question → Retrieve abstract → Answer |
+| D — Browser agent | Question → Navigate → Read abstract → Answer |
+
+### Results
+
+| Workflow | Competing | Counterfactual | Overall |
+|---|---:|---:|---:|
+| A — Direct text | 41% | 42% | 41.5% |
+| B — Question first | 90% | 86% | 88.0% |
+| C — Tool-assisted retrieval | 99% | 98% | **98.5%** |
+| D — Browser agent | 86% | 85% | 85.5% |
+
+Presenting the question before the abstract increases numerical accuracy from 41.5% to 88.0%. Tool-assisted retrieval further increases accuracy to 98.5%, outperforming the more complex browser workflow without modifying the model weights.
+
+Intermediate tool-call formatting and parsing errors were observed. The agent recovered in some cases, but the contribution of retries to accuracy has not been isolated.
 
 
 ## Technical Stack
