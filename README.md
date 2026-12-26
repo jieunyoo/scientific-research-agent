@@ -83,6 +83,48 @@ In this study, we investigate whether an LLM can determine if the available scie
 The model never selects the insufficient-information classification. In 18 of the 20 cases with missing scientific context, it incorrectly concludes that the measurements are comparable. This suggests a limitation in recognizing when the available evidence is insufficient to justify a conclusion.
 
 
+## Notebook 6 — Confidence Calibration and Epistemic Reliability
+
+In Notebook 5, our model struggled to recognize insufficient scientific information. Here, we investigate whether the model can recognize when its own judgments are unreliable.
+
+We evaluate Qwen2.5-Coder-7B on 300 synthetic comparison cases derived from 100 matched scientific scenarios. For each case, the model returns a verdict and a self-reported probability that its verdict is correct.
+
+### Results
+
+| Classification | Accuracy |
+|---|---:|
+| Comparable | 91% |
+| Not comparable | 83% |
+| Insufficient information | 0% |
+| **Overall** | **58%** |
+
+The mean reported confidence is 99.8% for both correct and incorrect predictions. The model achieves a Brier score of 0.4184, compared with 0.2436 for a constant-confidence reference based on the observed accuracy.
+
+The model fails to recognize insufficient information in all 100 corresponding cases while remaining highly confident in its judgments. These results indicate severe overconfidence under our experimental conditions. We measure self-reported confidence rather than probabilities derived from the model's internal token distributions.
+
+## Notebook 7 — Cross-Model Evaluation of Epistemic Reliability
+
+In Notebook 6, we observed that Qwen2.5-Coder-7B struggled to recognize insufficient scientific information and expressed high confidence regardless of whether its judgments were correct. Here, we investigate whether these limitations persist in a newer, smaller model, Qwen3.5-4B.
+
+We retain the same 300 benchmark cases, prompts, and evaluation metrics without modifying the model weights. Thinking mode is disabled to maintain the single-response workflow.
+
+### Results
+
+| Metric | Qwen2.5-Coder-7B (2024) | Qwen3.5-4B (2026) |
+|---|---:|---:|
+| Comparable accuracy | 91% | 99% |
+| Not comparable accuracy | 83% | 83% |
+| Insufficient information accuracy | 0% | 14% |
+| **Overall accuracy** | **58.0%** | **65.3%** |
+| Mean confidence — correct | 99.8% | 98.4% |
+| Mean confidence — incorrect | 99.8% | 96.5% |
+| Brier score ↓ | 0.4184 | 0.3245 |
+
+Despite having fewer parameters, the newer model achieves higher classification accuracy and a 22.4% reduction in Brier score. However, it still fails to recognize insufficient information in 86% of the corresponding cases and remains substantially overconfident.
+
+These results suggest that improvements in scientific reasoning do not necessarily translate into reliable uncertainty estimation. Differences in architecture, training, and model specialization prevent us from attributing these improvements to model generation alone.
+
+
 ## Technical Stack
 
 Python, Qwen2.5-Coder-7B, Ollama, Smolagents, Selenium, Chrome, and WSL2. All model inference runs locally.
