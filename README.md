@@ -67,7 +67,20 @@ We reuse the same 200 challenging cases from Notebook 3, keeping the model, scie
 
 Presenting the question before the abstract increases numerical accuracy from 41.5% to 88.0%. Tool-assisted retrieval further increases accuracy to 98.5%, outperforming the more complex browser workflow without modifying the model weights.
 
-Intermediate tool-call formatting and parsing errors were observed. The agent recovered in some cases, but the contribution of retries to accuracy has not been isolated.
+## Notebook 5 — Scientific Judgment and Measurement Comparability
+
+In this study, we investigate whether an LLM can determine if the available scientific evidence supports a valid comparison between two measurements. Extracting the correct numerical values does not necessarily imply that the measurements are scientifically comparable. We evaluate Qwen2.5-Coder-7B on 60 comparison cases drawn from published particle physics results and controlled synthetic variations. The cases involve measurement definitions, experimental conditions, units, and statistical quantities. We use question-first prompting throughout and evaluate three possible classifications.
+
+## Results
+
+| Classification | Correct | Total | Accuracy |
+|---|---:|---:|---:|
+| Comparable | 17 | 20 | 85% |
+| Not comparable | 11 | 20 | 55% |
+| Insufficient information | 0 | 20 | 0% |
+| **Overall** | **28** | **60** | **46.7%** |
+
+The model never selects the insufficient-information classification. In 18 of the 20 cases with missing scientific context, it incorrectly concludes that the measurements are comparable. This suggests a limitation in recognizing when the available evidence is insufficient to justify a conclusion.
 
 
 ## Technical Stack
