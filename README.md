@@ -125,7 +125,15 @@ Despite having fewer parameters, the newer model achieves higher classification 
 These results suggest that improvements in scientific reasoning do not necessarily translate into reliable uncertainty estimation. Differences in architecture, training, and model specialization prevent us from attributing these improvements to model generation alone.
 
 
-## Technical Stack
+## Notebook 8 — Impact of Inference-Time Reasoning on Epistemic Reliability
+We evaluate Qwen3.5-4B with **reasoning enabled** on the same 300 scientific comparison cases from Notebook 7, increasing the generation budget from 128 to 4,096 tokens.
+
+Overall accuracy increases from 65.3% to 79.7%, with insufficient-information accuracy improving from 14% to 61%. Among valid responses, accuracy reaches 98.8%. Of the 61 failures, 58 result from exhausting the token budget and only three from incorrect valid judgments.
+
+Cases with insufficient information are 3.8 times more likely to exhaust the token budget. Reasoning also increases mean inference time by a factor of 76, demonstrating a substantial trade-off between scientific reliability and computational cost.
+
+
+### Technical Stack
 
 Python, Qwen2.5-Coder-7B, Ollama, Smolagents, Selenium, Chrome, and WSL2. All model inference runs locally.
 
