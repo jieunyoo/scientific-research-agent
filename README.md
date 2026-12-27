@@ -1,6 +1,14 @@
 # Scientific Research Agent
 
-In this project, we investigate the scientific reasoning capabilities and reliability of locally hosted large language models using particle physics as an experimental domain. We develop tool-using agents, evaluate numerical information extraction from scientific publications, and conduct controlled experiments to understand how contextual ambiguity, information ordering, and agent architecture affect model performance.
+In this project, we investigate the capabilities and limitations of small, locally hosted language models as scientific research agents, using particle physics as a test domain.
+
+We begin by developing an agent that autonomously navigates scientific websites and extracts numerical information from published research. Although the agent achieves high numerical accuracy, an incorrect interpretation of a Higgs boson measurement motivates a series of controlled experiments investigating scientific reasoning. We find that changing how information is presented and retrieved can substantially improve accuracy without modifying the model weights.
+
+We then move beyond numerical extraction to a more fundamental question: can a language model recognize when the available scientific evidence is insufficient to justify a conclusion? Our experiments reveal that models frequently make unsupported judgments while expressing near-complete confidence. A newer model demonstrates improved scientific judgment, but substantial overconfidence remains.
+
+Enabling inference-time reasoning largely resolves these failures among completed responses, increasing accuracy among valid predictions to 98.8%. However, this improvement introduces a significant computational cost and a new failure mode: exhaustion of the available token budget. Our final study investigates whether reasoning can be made more efficient, finding that concise reasoning achieves nearly the same accuracy as extended reasoning on previously failed cases while reducing inference time by approximately 48%.
+
+Through these nine notebooks, the project evolves from browser automation into an experimental investigation of epistemic reliability, uncertainty quantification, and the trade-off between inference-time computation and scientific judgment.
 
 ## Notebook 1 — Browser Automation
 
