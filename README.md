@@ -133,6 +133,33 @@ Overall accuracy increases from 65.3% to 79.7%, with insufficient-information ac
 Cases with insufficient information are 3.8 times more likely to exhaust the token budget. Reasoning also increases mean inference time by a factor of 76, demonstrating a substantial trade-off between scientific reliability and computational cost.
 
 
+## Notebook 9 — Efficient Inference-Time Reasoning
+
+We investigate whether changing how Qwen3.5-4B reasons can reduce computational cost. We select 30 of the 58 failed cases from Notebook 8, with 10 per class, and compare three workflows with reasoning enabled.
+
+| Workflow | Approach | Generation budget |
+|---|---|---:|
+| Concise | Avoid redundant reasoning | 4,096 |
+| Structured | Follow a scientific decision procedure | 4,096 |
+| Extended | Original prompt with a larger budget | 8,192 |
+
+### Results
+
+| Metric | Original | Concise | Structured | Extended |
+|---|---:|---:|---:|---:|
+| Correct predictions | 0 | 19 | 15 | 20 |
+| Incorrect valid predictions | 0 | 0 | 0 | 5 |
+| Invalid responses | 30 | 11 | 15 | 5 |
+| Recovery rate | 0% | 63.3% | 50.0% | 83.3% |
+| **Overall accuracy** | **0%** | **63.3%** | **50.0%** | **66.7%** |
+| Accuracy among valid responses | — | 100% | 100% | 80% |
+| Mean generated tokens | 3,752 | 2,897 | 3,286 | 5,562 |
+| Mean inference time | 54.6 s | 42.5 s | 48.0 s | 82.0 s |
+
+Concise reasoning achieves nearly the same accuracy as extended reasoning while reducing mean generated tokens by 47.9% and inference time by 48.1%. 
+
+These findings are limited to previously failed cases. The context window was also increased from 4,096 to 12,288 tokens for all three new workflows, to ensure that a limited token budget or context window didn't prevent a response.
+
 ### Technical Stack
 
 Python, Qwen2.5-Coder-7B, Ollama, Smolagents, Selenium, Chrome, and WSL2. All model inference runs locally.
